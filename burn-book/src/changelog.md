@@ -471,6 +471,10 @@ registrations use the same native device. ([#6718](https://github.com/tracel-ai/
   related lane ops) above 64K elements instead of 4M, keeping cheap rounding and arithmetic ops at
   4M. ([#6586](https://github.com/tracel-ai/burn/issues/6586))
 
+- Speed up Flex CPU `f16` and `bf16` `softmax` by converting each row into a reusable per-chunk
+  `f32` scratch buffer and running the shared `f32` SIMD row kernel in place, rounding back once
+  instead of twice.
+
 #### Flex strided operations
 
 - Speed up Flex CPU arithmetic, comparisons, and unary operations on strided views.
